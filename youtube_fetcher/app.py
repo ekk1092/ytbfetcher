@@ -147,13 +147,13 @@ if st.session_state.videos:
             
             row = {
                 'Title': title,
-                'URL': video_url if video_url else 'N/A', 
-                'Duration (s)': v.get('duration', 'N/A'),
-                'View Count': v.get('view_count', 'N/A'),
+                'URL': video_url if video_url else 'N/A',
+                'Duration (s)': v.get('duration'),  # None if missing — avoids ArrowInvalid on 'N/A'
+                'View Count': v.get('view_count'),  # None if missing — avoids ArrowInvalid on 'N/A'
             }
             if deep_scan:
-                 row['Upload Date'] = formatted_date
-            
+                row['Upload Date'] = formatted_date
+
             video_data.append(row)
     
     df = pd.DataFrame(video_data)
@@ -173,7 +173,7 @@ if st.session_state.videos:
             "URL": st.column_config.LinkColumn("Video Link"),
             "View Count": st.column_config.NumberColumn("Views"),
         },
-        use_container_width=True
+        width='stretch'
     )
     
     # CSV Download
