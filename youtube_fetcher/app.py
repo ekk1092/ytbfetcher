@@ -207,7 +207,7 @@ if st.session_state.videos:
             progress_bar = st.progress(0)
             status_text = st.empty()
             
-            download_path = "youtube_fetcher/downloads"
+            download_path = "/Users/lordem/Desktop/Videos/KS"
             
             for idx, label in enumerate(selected_labels):
                 video_url = video_options[label]

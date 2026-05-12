@@ -23,18 +23,24 @@ A powerful and user-friendly local web application built with **Streamlit** and 
    - Python 3.8 or higher
    - `ffmpeg` (required for audio conversion and video merging)
 
-2. **Install Dependencies**
-   Run the following command in your terminal:
+2. **Create & Activate a Virtual Environment**
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+   > On Windows, use `.venv\Scripts\activate` instead.
+
+3. **Install Dependencies**
    ```bash
    pip install -r requirements.txt
    ```
 
 ## 🖥️ How to Run
 
-Navigate to the project directory and launch the Streamlit app:
+Make sure your virtual environment is active (`source .venv/bin/activate`), then launch the Streamlit app from the project root:
 
 ```bash
-streamlit run app.py
+streamlit run youtube_fetcher/app.py
 ```
 
 The app will open in your default web browser at `http://localhost:8501`.
