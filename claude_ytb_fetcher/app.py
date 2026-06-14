@@ -7,6 +7,7 @@ and download them locally as MP4 or MP3.
 
 from pathlib import Path
 from typing import Any
+import shutil
 
 import pandas as pd
 import streamlit as st
@@ -28,6 +29,14 @@ CHANNEL_INDICATORS = ("/@", "/channel/", "/user/", "/c/")
 # =============================================================================
 
 
+class MyLogger:
+    def debug(self, msg):
+        pass
+    def warning(self, msg):
+        pass
+    def error(self, msg):
+        pass
+
 def fetch_entries(ydl: yt_dlp.YoutubeDL, target_url: str) -> list[dict[str, Any]]:
     """
     Extract video entries from a given YouTube URL.
@@ -44,8 +53,7 @@ def fetch_entries(ydl: yt_dlp.YoutubeDL, target_url: str) -> list[dict[str, Any]
         if info and "entries" in info:
             return list(info["entries"])
         return [info] if info else []
-    except Exception as e:
-        st.warning(f"Could not fetch from {target_url}: {e}")
+    except Exception:
         return []
 
 
@@ -82,10 +90,14 @@ def get_videos(url: str, deep_scan: bool) -> list[dict[str, Any]]:
     Returns:
         A list of video entry dictionaries.
     """
+    node_path = shutil.which("node") or "/usr/local/bin/node"
     ydl_opts = {
         "extract_flat": not deep_scan,
         "quiet": True,
         "ignoreerrors": True,
+        "no_warnings": True,
+        "logger": MyLogger(),
+        "js_runtimes": {"node": {"path": node_path}} if node_path else {"node": None},
     }
 
     spinner_msg = "Fetching videos..."
@@ -264,9 +276,13 @@ def download_videos(
         status_text.text(f"Downloading: {label}...")
 
         try:
+            node_path = shutil.which("node") or "/usr/local/bin/node"
             ydl_opts: dict[str, Any] = {
                 "outtmpl": str(DOWNLOAD_DIR / "%(title)s.%(ext)s"),
                 "quiet": True,
+                "no_warnings": True,
+                "logger": MyLogger(),
+                "js_runtimes": {"node": {"path": node_path}} if node_path else {"node": None},
             }
 
             if download_mode == FORMAT_AUDIO:
